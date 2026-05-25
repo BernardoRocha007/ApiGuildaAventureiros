@@ -1,0 +1,100 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "ApiGuildaAventureiros",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/missoes/abertas": {
+      "get": {
+        "tags": [
+          "ApiGuildaAventureiros"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/missoes": {
+      "post": {
+        "tags": [
+          "ApiGuildaAventureiros"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Missao"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/missoes/{id}/concluir": {
+      "put": {
+        "tags": [
+          "ApiGuildaAventureiros"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Missao": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "titulo": {
+            "type": "string",
+            "nullable": true
+          },
+          "dificuldade": {
+            "type": "string",
+            "nullable": true
+          },
+          "recompensa": {
+            "type": "number",
+            "format": "double"
+          },
+          "concluida": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "ApiGuildaAventureiros"
+    }
+  ]
+}
