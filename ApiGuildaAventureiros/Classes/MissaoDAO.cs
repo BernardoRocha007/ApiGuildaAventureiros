@@ -4,8 +4,7 @@ namespace ApiGuildaAventureiros.Classes
 {
     public class MissaoDAO
     {
-        private string connString =
-           "Host = aws-1-sa-east-1.pooler.supabase.com;Port=6543;Database=postgres;Username=postgres.lqduuusgxyeubnjscefh;Password=1234";
+        private string connString = Environment.GetEnvironmentVariable("DB_STRING");
         public async Task<List<Missao>> BuscarAbertasAsync()
         {
             var lista = new List<Missao>();
